@@ -1,8 +1,8 @@
-from datetime import datetime
 from abc import ABC, abstractmethod
-from notification.service import NotificationService
-from pydantic.dataclasses import dataclass
-from app.models.notification import Notification, NotificationChannel, NotificationStatus
+from dataclasses import dataclass
+from datetime import datetime
+
+from app.models.notification import NotificationStatus
 
 
 class ChannelValidationError(Exception):

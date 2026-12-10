@@ -1,14 +1,15 @@
 from datetime import datetime
+from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from sqlalchemy import String, Integer, DateTime, func, ForeignKey, Text
 from sqlalchemy.orm import mapped_column, Mapped, relationship
-from app.db.database import Base
-from enum import StrEnum
 
-from typing import TYPE_CHECKING
+from app.db.database import Base
 
 if TYPE_CHECKING:
     from app.models.user import User
+
 
 class NotificationChannel(StrEnum):
     EMAIL = "email"
@@ -35,9 +36,9 @@ class Notification(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     delivery_detail: Mapped[str | None] = mapped_column(Text, nullable=True)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(),
+                                                 onupdate=func.now(), nullable=False)
 
-    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False,
+                                         index=True)
     owner: Mapped["User"] = relationship("User", back_populates="notifications")
-
-

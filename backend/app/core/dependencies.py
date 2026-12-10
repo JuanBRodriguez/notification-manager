@@ -8,6 +8,7 @@ from app.models.user import User
 
 security_scheme = HTTPBearer()
 
+
 def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security_scheme),
                      db: Session = Depends(get_db)) -> User:
     token = credentials.credentials
@@ -23,5 +24,6 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(securit
         raise get_401_error("Invalid or expired token")
 
 
-def get_401_error(message: str = "Unauthorized"):
-    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=message, headers={"WWW-Authenticate": "Bearer"})
+def get_401_error(message: str = "Unauthorized") -> HTTPException:
+    return HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=message,
+                         headers={"WWW-Authenticate": "Bearer"})

@@ -1,10 +1,10 @@
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import String, Integer, DateTime, func
 from sqlalchemy.orm import mapped_column, Mapped, relationship
 
 from app.db.database import Base
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from app.models.notification import Notification
